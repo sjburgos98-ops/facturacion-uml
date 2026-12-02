@@ -1,0 +1,25 @@
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.1
+skinparam ClassBorderColor #7A1E2C
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F6E9EB
+skinparam ClassAttributeIconSize 0
+skinparam PackageBorderColor #999999
+skinparam PackageFontStyle bold
+skinparam NoteBackgroundColor #FFFBE6
+skinparam NoteBorderColor #B8A04A
+skinparam ParticipantBorderColor #7A1E2C
+skinparam ParticipantBackgroundColor #F6E9EB
+skinparam ActorBorderColor #7A1E2C
+skinparam ActorBackgroundColor #F6E9EB
+skinparam SequenceLifeLineBorderColor #888888
+skinparam SequenceGroupBorderColor #7A1E2C
+skinparam SequenceGroupHeaderFontStyle bold
+skinparam SequenceBoxBorderColor #CCCCCC
+skinparam SequenceReferenceBackgroundColor #F2F2F2
+skinparam hyperlinkUnderline false
+hide circle

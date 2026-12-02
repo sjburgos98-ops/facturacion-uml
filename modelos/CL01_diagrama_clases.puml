@@ -1,0 +1,136 @@
+@startuml CL01_diagrama_clases
+' Sistema de Facturación - Diagrama de clases principal (Ae5)
+' Alcance: emisión con control de descuento (CU01, CU02, CU04) y anulación autorizada (CU06 v2, CC-01)
+!include _estilo.iuml
+skinparam defaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 60
+
+class Usuario {
+  - idUsuario : Long
+  - nombreUsuario : String
+  - nombre : String
+  - rol : Rol
+  - activo : boolean
+  + tieneRol(rol) : boolean
+  + desactivar() : void
+}
+enum Rol <<enumeration>> {
+  VENDEDOR
+  GERENTE
+  ADMINISTRACION
+  ADMIN_SISTEMA
+}
+class Cliente {
+  - idCliente : Long
+  - identificacion : String {unique}
+  - nombre : String
+  - contacto : String
+}
+class Factura {
+  - numero : String [0..1] {unique}
+  - fechaEmision : LocalDateTime [0..1]
+  - estado : EstadoFactura
+  - subtotal : Decimal
+  - montoDescuento : Decimal
+  - total : Decimal
+  + asignarCliente(cliente) : void
+  + agregarLinea(producto, cantidad) : void
+  + quitarLinea(linea) : void
+  + calcularTotales() : void
+  + aplicarDescuento(porcentaje, motivo, aplicadoPor, autorizadoPor) : void
+  + puedeEmitirse() : boolean
+  + emitir(numero) : void
+  + estaEmitida() : boolean
+  + solicitarAnulacion(motivo, solicitante) : SolicitudAnulacion
+  + anular() : void
+  + rechazarAnulacion() : void
+}
+enum EstadoFactura <<enumeration>> {
+  BORRADOR
+  EMITIDA
+  ANULACION_PENDIENTE
+  ANULADA
+}
+class LineaFactura {
+  - cantidad : int
+  - precioUnitario : Decimal
+  - importe : Decimal
+  + calcularImporte() : Decimal
+}
+class Producto {
+  - codigo : String {unique}
+  - descripcion : String
+  - precioVigente : Decimal
+  - habilitado : boolean
+  + tienePrecioVigente() : boolean
+}
+class Descuento {
+  - porcentaje : Decimal
+  - motivo : String
+  - fechaRegistro : LocalDateTime
+  + calcularMonto(subtotal) : Decimal
+}
+class PoliticaDescuento {
+  - porcentajeLimite : Decimal
+  - vigenteDesde : LocalDateTime
+  + permite(porcentaje) : boolean
+}
+class SecuenciaNumeracion {
+  - establecimiento : String
+  - puntoEmision : String
+  - ultimoSecuencial : long
+  + siguienteNumero() : String
+}
+class SolicitudAnulacion {
+  - idSolicitud : Long
+  - motivo : String
+  - fechaSolicitud : LocalDateTime
+  - estado : EstadoSolicitud
+  - fechaResolucion : LocalDateTime [0..1]
+  - observacion : String [0..1]
+  + autorizar(gerente) : void
+  + rechazar(gerente, observacion) : void
+  + estaPendiente() : boolean
+  + fueSolicitadaPor(usuario) : boolean
+}
+enum EstadoSolicitud <<enumeration>> {
+  PENDIENTE
+  AUTORIZADA
+  RECHAZADA
+}
+
+Cliente "1" -- "0..*" Factura : recibe >
+Usuario "1" -- "0..*" Factura : emite >
+Factura "1" *-- "1..*" LineaFactura : contiene >
+LineaFactura "0..*" --> "1" Producto : refiere a >
+Factura "1" *-- "0..1" Descuento : tiene >
+Descuento "0..*" -up-> "1" Usuario : aplicadoPor >
+Descuento "0..*" -up-> "0..1" Usuario : autorizadoPor >
+Factura "1" -- "0..*" SolicitudAnulacion : tiene >
+SolicitudAnulacion "0..*" -up-> "1" Usuario : solicitante >
+SolicitudAnulacion "0..*" -up-> "0..1" Usuario : resueltaPor >
+Usuario .left.> Rol
+Factura .right.> EstadoFactura
+SolicitudAnulacion .down.> EstadoSolicitud
+
+PoliticaDescuento -[hidden]- Descuento
+SecuenciaNumeracion -[hidden]- Factura
+
+note bottom of SolicitudAnulacion
+  Máximo una solicitud PENDIENTE
+  por factura (RF09 v2). Quien
+  resuelve tiene rol GERENTE y no es
+  el solicitante (RN06, RNF03).
+end note
+note bottom of LineaFactura
+  precioUnitario se copia del
+  producto al crear la línea y
+  no cambia después (RN02).
+end note
+note bottom of PoliticaDescuento
+  Sobre el límite, el descuento
+  exige autorizadoPor con rol
+  GERENTE (RF07, RN04).
+end note
+@enduml

@@ -1,0 +1,68 @@
+@startuml SEQ02_anular_factura_autorizada
+' SEQ02 - CU06 Anular factura (versión 2, cambio CC-01: autorización del gerente)
+' Origen: RF09 v2, RF06 | Reglas: RN03, RN05, RN06 | Criterios: CA05.1 a CA05.5
+!include _estilo.iuml
+skinparam dpi 200
+skinparam maxMessageSize 160
+skinparam defaultFontSize 14
+skinparam ParticipantPadding 8
+autonumber "<b>0."
+hide footbox
+
+actor "Administración" as A
+actor Gerente as G
+boundary ":PantallaAnulacion" as UI
+control ":ServicioAnulacion" as SA
+entity ":Factura" as F
+entity ":SolicitudAnulacion" as S
+entity "gerente:Usuario" as U
+
+group Parte 1: administración solicita la anulación
+  A -> UI : buscarFactura(numero)
+  UI -> SA : consultarFactura(numero)
+  SA --> UI : factura con detalle y estado
+  A -> UI : solicitarAnulacion(motivo) y confirma
+  UI -> SA : solicitarAnulacion(numero, motivo, solicitante)
+  SA -> F : estaEmitida()
+  alt factura EMITIDA y motivo no vacío
+    SA -> F : solicitarAnulacion(motivo, solicitante)
+    create S
+    F -> S : <<create>> estado = PENDIENTE
+    F -> F : estado = ANULACION_PENDIENTE
+    SA --> UI : solicitud registrada, espera al gerente
+  else factura ANULADA o con solicitud pendiente (E1)
+    SA --> UI : informa la anulación o solicitud existente (CA05.3)
+  end
+end
+
+newpage
+
+group Parte 2: el gerente resuelve
+  G -> UI : verPendientes()
+  UI -> SA : listarPendientes()
+  SA --> UI : solicitudes PENDIENTE
+  G -> UI : resolver(solicitud, decisión, observación)
+  UI -> SA : resolverSolicitud(id, gerente, autoriza, observacion)
+  SA -> U : tieneRol(GERENTE)
+  SA -> S : fueSolicitadaPor(gerente)
+  alt no tiene rol GERENTE o es el mismo solicitante (E4)
+    SA --> UI : acción no permitida (CA05.5)
+  else el gerente autoriza
+    SA -> S : autorizar(gerente)
+    SA -> F : anular()
+    note right of F
+      estado = ANULADA. Conserva
+      número y líneas (RN03, RN05).
+    end note
+    SA --> UI : factura anulada (CA05.1)
+  else el gerente rechaza
+    SA -> S : rechazar(gerente, observacion)
+    SA -> F : rechazarAnulacion()
+    note right of F
+      estado vuelve a EMITIDA;
+      el rechazo queda registrado.
+    end note
+    SA --> UI : anulación rechazada (CA05.4)
+  end
+end
+@enduml

@@ -1,0 +1,80 @@
+@startuml CC03_clases_nota_credito
+' CC-03 - Fragmento del diagrama de clases después del cambio (nota de crédito)
+' Clases nuevas: estereotipo <<CC-03>>. Clases existentes que cambian: <<cambia>>
+!include _estilo.iuml
+skinparam defaultFontSize 13
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor<<CC-03>> #FDF1E3
+  BorderColor<<CC-03>> #C0631B
+  BackgroundColor<<cambia>> #FFF9D6
+  BorderColor<<cambia>> #B8A04A
+}
+hide empty members
+
+abstract class Comprobante <<CC-03>> {
+  - numero : String [0..1] {unique}
+  - fechaEmision : LocalDateTime [0..1]
+  - total : Decimal
+  + {abstract} puedeEmitirse() : boolean
+  + emitir(numero) : void
+}
+class Factura <<cambia>> {
+  - estado : EstadoFactura
+  - subtotal : Decimal
+  - montoDescuento : Decimal
+  + saldoAcreditable() : Decimal
+  + tieneNotasCredito() : boolean
+  + estaEmitida() : boolean
+  + anular() : void
+  ...
+}
+class NotaCredito <<CC-03>> {
+  - motivo : String
+  + agregarLinea(lineaFactura, cantidad) : void
+  + calcularTotal() : void
+  + puedeEmitirse() : boolean
+}
+class LineaNotaCredito <<CC-03>> {
+  - cantidad : int
+  - importe : Decimal
+  + calcularImporte() : Decimal
+}
+class LineaFactura {
+  - cantidad : int
+  - precioUnitario : Decimal
+  - importe : Decimal
+}
+class SecuenciaNumeracion <<cambia>> {
+  - tipoComprobante : TipoComprobante
+  - establecimiento : String
+  - puntoEmision : String
+  - ultimoSecuencial : long
+  + siguienteNumero() : String
+}
+enum TipoComprobante <<enumeration>> {
+  FACTURA
+  NOTA_CREDITO
+}
+class Usuario
+
+Comprobante <|-- Factura
+Comprobante <|-- NotaCredito
+Factura "1" -- "0..*" NotaCredito : modifica <
+NotaCredito "1" *-- "1..*" LineaNotaCredito : contiene >
+LineaNotaCredito "0..*" --> "1" LineaFactura : devuelve >
+Factura "1" *-- "1..*" LineaFactura
+NotaCredito "0..*" --> "1" Usuario : emitidaPor >
+SecuenciaNumeracion ..> TipoComprobante
+
+note right of NotaCredito
+  La suma de las notas de una factura
+  no supera su total: saldoAcreditable()
+  se revisa antes de emitir (RN07).
+end note
+legend right
+  <<CC-03>> clase nueva
+  <<cambia>> clase existente que se modifica
+endlegend
+@enduml

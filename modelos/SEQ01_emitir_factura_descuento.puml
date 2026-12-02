@@ -1,0 +1,93 @@
+@startuml SEQ01_emitir_factura_descuento
+' SEQ01 - CU01 Emitir factura con extensión CU04 Autorizar descuento
+' Origen: RF03, RF04, RF05, RF07, RF08 | Reglas: RN01, RN02, RN03, RN04
+!include _estilo.iuml
+skinparam dpi 200
+skinparam maxMessageSize 150
+skinparam defaultFontSize 14
+skinparam ParticipantPadding 6
+skinparam BoxPadding 4
+autonumber "<b>0."
+hide footbox
+
+actor Vendedor as V
+actor Gerente as G
+boundary ":PantallaFactura" as UI
+control ":ServicioFacturacion" as SF
+entity ":Factura" as F
+entity ":Producto" as P
+entity ":LineaFactura" as L
+entity ":PoliticaDescuento" as PD
+entity "gerente:Usuario" as U
+entity ":SecuenciaNumeracion" as SN
+
+note over V, SF
+  Precondición: vendedor con sesión (RNF03)
+  y dentro del horario de venta (RNF05).
+end note
+V -> UI : nuevaFactura()
+UI -> SF : iniciarFactura(vendedor)
+create F
+SF -> F : <<create>> estado = BORRADOR
+ref over V, UI, SF : CU02 Buscar cliente (include) → cliente seleccionado
+UI -> SF : asignarCliente(cliente)
+SF -> F : asignarCliente(cliente)
+
+loop por cada producto que pide el cliente
+  V -> UI : agregarProducto(codigo, cantidad)
+  UI -> SF : agregarProducto(codigo, cantidad)
+  SF -> P : tienePrecioVigente()
+  alt producto con precio vigente
+    SF -> F : agregarLinea(producto, cantidad)
+    create L
+    F -> L : <<create>> precioUnitario = precioVigente
+    F -> L : calcularImporte()
+    F -> F : calcularTotales()
+    SF --> UI : línea agregada y total actualizado
+  else sin precio vigente o no habilitado (E1)
+    SF --> UI : aviso "producto sin precio vigente" (CA02.4)
+  end
+end
+
+newpage
+
+opt el vendedor indica un descuento
+  V -> UI : aplicarDescuento(porcentaje, motivo)
+  UI -> SF : aplicarDescuento(porcentaje, motivo)
+  SF -> PD : permite(porcentaje)
+  alt porcentaje <= límite vigente
+    SF -> F : aplicarDescuento(porcentaje, motivo, vendedor, null)
+    note right of F
+      La factura crea su
+      Descuento y recalcula
+      totales (igual en 23).
+    end note
+  else porcentaje > límite (punto de extensión → CU04)
+    SF --> UI : emisión bloqueada, requiere gerente (CA04.2)
+    G -> UI : autorizarDescuento() con su sesión
+    UI -> SF : autorizarDescuento(gerente)
+    SF -> U : tieneRol(GERENTE)
+    alt es gerente y autoriza
+      SF -> F : aplicarDescuento(porcentaje, motivo, vendedor, gerente)
+      SF --> UI : descuento autorizado (CA04.3)
+    else no es gerente o rechaza
+      SF --> UI : descuento no aplicado; ajustar o quitar
+    end
+  end
+end
+
+V -> UI : confirmarEmision()
+UI -> SF : emitirFactura()
+SF -> F : puedeEmitirse()
+SF -> SN : siguienteNumero()
+SN --> SF : "001-001-000000124"
+SF -> F : emitir(numero)
+note right of F
+  estado = EMITIDA; guarda
+  fecha y emisor (RF05). Número
+  y guardado van en una sola
+  transacción (RN03).
+end note
+SF --> UI : número de factura
+UI --> V : comprobante con número y total
+@enduml

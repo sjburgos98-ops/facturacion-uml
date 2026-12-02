@@ -1,0 +1,39 @@
+@startuml CL02_servicios
+' Servicios de aplicación que coordinan CU01/CU04 y CU06 v2, y su dependencia con el dominio
+!include _estilo.iuml
+skinparam nodesep 30
+skinparam ranksep 50
+
+class ServicioFacturacion <<control>> {
+  + iniciarFactura(vendedor) : Factura
+  + asignarCliente(cliente) : void
+  + agregarProducto(codigo, cantidad) : void
+  + aplicarDescuento(porcentaje, motivo) : void
+  + autorizarDescuento(gerente) : void
+  + emitirFactura() : String
+}
+class ServicioAnulacion <<control>> {
+  + consultarFactura(numero) : Factura
+  + solicitarAnulacion(numero, motivo, solicitante) : void
+  + listarPendientes() : List<SolicitudAnulacion>
+  + resolverSolicitud(id, gerente, autoriza, observacion) : void
+}
+class Factura
+class Producto
+class PoliticaDescuento
+class SecuenciaNumeracion
+class Usuario
+class SolicitudAnulacion
+hide members
+show ServicioFacturacion methods
+show ServicioAnulacion methods
+
+ServicioFacturacion ..> Factura : <<use>>
+ServicioFacturacion ..> Producto : <<use>>
+ServicioFacturacion ..> PoliticaDescuento : <<use>>
+ServicioFacturacion ..> SecuenciaNumeracion : <<use>>
+ServicioFacturacion ..> Usuario : <<use>>
+ServicioAnulacion ..> Factura : <<use>>
+ServicioAnulacion ..> SolicitudAnulacion : <<use>>
+ServicioAnulacion ..> Usuario : <<use>>
+@enduml
