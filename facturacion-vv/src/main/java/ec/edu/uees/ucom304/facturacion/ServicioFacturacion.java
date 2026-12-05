@@ -37,7 +37,7 @@ public class ServicioFacturacion {
         factura.agregarLinea(producto, cantidad);
     }
 
-    /** SEQ01 mensajes 19-21: hasta el límite se aplica; por encima se bloquea y se pide al gerente. */
+    /** SEQ01 mensajes 16 a 19: hasta el límite se aplica; por encima se bloquea y se pide al gerente. */
     public void aplicarDescuento(Factura factura, BigDecimal porcentaje, String motivo) {
         validarDescuento(porcentaje, motivo);
         if (!politica.permite(porcentaje)) {
@@ -47,7 +47,7 @@ public class ServicioFacturacion {
         factura.aplicarDescuento(porcentaje, motivo, factura.getEmisor(), null);
     }
 
-    /** SEQ01 mensajes 24-27: el gerente autoriza el descuento que quedó pendiente. */
+    /** SEQ01 mensajes 20 a 24: el gerente autoriza el descuento que quedó pendiente. */
     public void autorizarDescuento(Factura factura, Usuario gerente) {
         if (!factura.tieneDescuentoPendiente()) {
             throw new IllegalStateException("No hay un descuento pendiente de autorización");
@@ -59,7 +59,7 @@ public class ServicioFacturacion {
         factura.aplicarDescuento(pendiente.getPorcentaje(), pendiente.getMotivo(), pendiente.getAplicadoPor(), gerente);
     }
 
-    /** SEQ01 mensajes 29-33. */
+    /** SEQ01 mensajes 27 a 32. */
     public String emitirFactura(Factura factura) {
         if (!factura.puedeEmitirse()) {
             throw new IllegalStateException("La factura no puede emitirse todavía");
