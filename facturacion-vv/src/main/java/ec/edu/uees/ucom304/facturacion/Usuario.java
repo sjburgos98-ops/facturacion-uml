@@ -20,8 +20,9 @@ public class Usuario {
     public Rol getRol() { return rol; }
     public boolean isActivo() { return activo; }
 
+    /** DEF-02: un usuario desactivado ya no actúa con su rol (RF12, RNF03). */
     public boolean tieneRol(Rol rolBuscado) {
-        return rol == rolBuscado;
+        return activo && rol == rolBuscado;
     }
 
     public void desactivar() {
