@@ -87,7 +87,7 @@ class ServicioFacturacionDescuentoTest {
                 () -> servicio.aplicarDescuento(factura, new BigDecimal("15"), "Compra por volumen"));
 
         assertThrows(AutorizacionNoPermitidaException.class,
-                () -> servicio.autorizarDescuento(factura, new BigDecimal("15"), "Compra por volumen", vendedor));
+                () -> servicio.autorizarDescuento(factura, vendedor));
         assertNull(factura.getDescuento());
     }
 
@@ -99,7 +99,7 @@ class ServicioFacturacionDescuentoTest {
                 () -> servicio.aplicarDescuento(factura, new BigDecimal("15"), "Compra por volumen"));
 
         assertThrows(AutorizacionNoPermitidaException.class,
-                () -> servicio.autorizarDescuento(factura, new BigDecimal("15"), "Compra por volumen", gerente));
+                () -> servicio.autorizarDescuento(factura, gerente));
         assertNull(factura.getDescuento());
     }
 
@@ -109,7 +109,7 @@ class ServicioFacturacionDescuentoTest {
         assertThrows(DescuentoRequiereAutorizacionException.class,
                 () -> servicio.aplicarDescuento(factura, new BigDecimal("15"), "Compra por volumen"));
 
-        servicio.autorizarDescuento(factura, new BigDecimal("15"), "Compra por volumen", gerente);
+        servicio.autorizarDescuento(factura, gerente);
         servicio.emitirFactura(factura);
 
         Descuento d = factura.getDescuento();
@@ -127,7 +127,7 @@ class ServicioFacturacionDescuentoTest {
     void cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion() {
         assertThrows(DescuentoRequiereAutorizacionException.class,
                 () -> servicio.aplicarDescuento(factura, new BigDecimal("15"), "Compra por volumen"));
-        servicio.autorizarDescuento(factura, new BigDecimal("15"), "Compra por volumen", gerente);
+        servicio.autorizarDescuento(factura, gerente);
 
         assertThrows(DescuentoRequiereAutorizacionException.class,
                 () -> servicio.aplicarDescuento(factura, new BigDecimal("25"), "Compra por volumen"));
@@ -171,6 +171,23 @@ class ServicioFacturacionDescuentoTest {
         assertAll(
                 () -> assertEquals(new BigDecimal(montoEsperado), f.getMontoDescuento()),
                 () -> assertEquals(new BigDecimal(totalEsperado), f.getTotal())
+        );
+    }
+
+    @Test
+    @DisplayName("CP-10 (regresión DEF-01, CU04 E2) tras el bloqueo, bajar a 10 % permite emitir sin gerente")
+    void cp10_bajar_al_limite_despues_del_bloqueo_permite_emitir() {
+        assertThrows(DescuentoRequiereAutorizacionException.class,
+                () -> servicio.aplicarDescuento(factura, new BigDecimal("15"), "Compra por volumen"));
+
+        servicio.aplicarDescuento(factura, new BigDecimal("10"), "Compra por volumen");
+        String numero = servicio.emitirFactura(factura);
+
+        assertAll(
+                () -> assertEquals("001-001-000000124", numero),
+                () -> assertFalse(factura.tieneDescuentoPendiente()),
+                () -> assertNull(factura.getDescuento().getAutorizadoPor()),
+                () -> assertEquals(new BigDecimal("90.00"), factura.getTotal())
         );
     }
 }

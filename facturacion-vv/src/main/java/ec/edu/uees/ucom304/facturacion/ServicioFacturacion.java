@@ -41,18 +41,22 @@ public class ServicioFacturacion {
     public void aplicarDescuento(Factura factura, BigDecimal porcentaje, String motivo) {
         validarDescuento(porcentaje, motivo);
         if (!politica.permite(porcentaje)) {
+            factura.registrarDescuentoPendiente(porcentaje, motivo, factura.getEmisor());
             throw new DescuentoRequiereAutorizacionException(porcentaje, politica.getPorcentajeLimite());
         }
         factura.aplicarDescuento(porcentaje, motivo, factura.getEmisor(), null);
     }
 
-    /** SEQ01 mensajes 24-27: el gerente autoriza el porcentaje que pidió el vendedor. */
-    public void autorizarDescuento(Factura factura, BigDecimal porcentaje, String motivo, Usuario gerente) {
-        validarDescuento(porcentaje, motivo);
+    /** SEQ01 mensajes 24-27: el gerente autoriza el descuento que quedó pendiente. */
+    public void autorizarDescuento(Factura factura, Usuario gerente) {
+        if (!factura.tieneDescuentoPendiente()) {
+            throw new IllegalStateException("No hay un descuento pendiente de autorización");
+        }
         if (!gerente.tieneRol(Rol.GERENTE)) {
             throw new AutorizacionNoPermitidaException(gerente.getNombreUsuario());
         }
-        factura.aplicarDescuento(porcentaje, motivo, factura.getEmisor(), gerente);
+        Descuento pendiente = factura.getDescuentoPendiente();
+        factura.aplicarDescuento(pendiente.getPorcentaje(), pendiente.getMotivo(), pendiente.getAplicadoPor(), gerente);
     }
 
     /** SEQ01 mensajes 29-33. */
