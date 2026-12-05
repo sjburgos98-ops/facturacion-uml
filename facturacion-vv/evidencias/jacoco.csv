@@ -1,0 +1,15 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,EstadoFactura,0,27,0,0,0,5,0,1,0,1
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Cliente,6,13,0,0,2,4,2,1,2,1
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,InMemoryFacturaRepository,7,21,0,0,1,5,1,3,1,3
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Factura,42,181,7,11,12,46,12,20,6,17
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Producto,7,35,3,3,2,8,5,3,2,3
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,AutorizacionNoPermitidaException,0,5,0,0,0,2,0,1,0,1
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Rol,0,27,0,0,0,5,0,1,0,1
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Usuario,9,39,0,4,3,10,3,6,3,4
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,PoliticaDescuento,3,25,0,2,1,6,1,4,1,3
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,LineaFactura,14,26,1,1,4,7,4,2,3,2
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,Descuento,3,45,0,0,1,13,1,7,1,7
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,DescuentoRequiereAutorizacionException,0,8,0,0,0,3,0,1,0,1
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,ServicioFacturacion,12,146,2,16,2,37,2,16,0,9
+Facturación - V&V de RF07 (Ae6),ec.edu.uees.ucom304.facturacion,SecuenciaNumeracion,0,42,0,0,0,8,0,3,0,3

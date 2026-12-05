@@ -21,6 +21,12 @@ El documento con la justificación, la consistencia y la trazabilidad se entrega
 Los diagramas de secuencia largos se dividen en dos imágenes con `newpage`
 (`*_001.png` es la segunda parte). La numeración de mensajes continúa entre las dos.
 
+## Verificación y validación (Ae6, Semana 7)
+
+La carpeta `facturacion-vv/` tiene el proyecto Maven con las pruebas JUnit 5 de RF07 (descuento sobre el
+límite con autorización del gerente), la salida de cada ejecución de `mvn test` y el registro de los
+defectos DEF-01 y DEF-02. Los detalles están en `facturacion-vv/README.md`.
+
 ## Cómo regenerar las imágenes
 
 Se necesita Java, Graphviz y el archivo `plantuml.jar` (se descarga desde https://plantuml.com/es/download). Desde la raíz del repositorio:
@@ -36,6 +42,7 @@ java -jar plantuml.jar -tpng -o ../img modelos/*.puml
 - Secuencias: SEQ01, SEQ02
 - Backlog: PB01–PB17 (Ae4), PB18 propuesto
 - Cambios: CC-01 (anulación autorizada), CC-02 (resumen por vendedor), CC-03 (nota de crédito)
+- V&V (Ae6): criterios CA-01 a CA-04, casos CP-01 a CP-10, defectos DEF-01 y DEF-02
 
 ## Historial
 

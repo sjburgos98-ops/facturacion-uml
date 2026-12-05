@@ -1,0 +1,42 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< ec.edu.uees.ucom304:facturacion-vv >-----------------
+[INFO] Building Facturación - V&V de RF07 (Ae6) 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ facturacion-vv ---
+[INFO] skip non existing resourceDirectory facturacion-vv/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ facturacion-vv ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ facturacion-vv ---
+[INFO] skip non existing resourceDirectory facturacion-vv/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ facturacion-vv ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ facturacion-vv ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+[INFO] Running ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.416 s
+[INFO] Finished at: 2026-12-04T23:03:03-05:00
+[INFO] ------------------------------------------------------------------------

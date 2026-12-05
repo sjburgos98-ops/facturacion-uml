@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+Test set: ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+-------------------------------------------------------------------------------
+Tests run: 15, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.105 s <<< FAILURE! -- in ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp02_descuento_sobre_limite_sin_gerente_no_se_emite -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp02_descuento_sobre_limite_sin_gerente_no_se_emite(ServicioFacturacionDescuentoTest.java:74)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion(ServicioFacturacionDescuentoTest.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp04b_gerente_desactivado_no_puede_autorizar -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected ec.edu.uees.ucom304.facturacion.AutorizacionNoPermitidaException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp04b_gerente_desactivado_no_puede_autorizar(ServicioFacturacionDescuentoTest.java:101)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

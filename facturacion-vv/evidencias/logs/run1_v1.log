@@ -1,0 +1,91 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< ec.edu.uees.ucom304:facturacion-vv >-----------------
+[INFO] Building Facturación - V&V de RF07 (Ae6) 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ facturacion-vv ---
+[INFO] skip non existing resourceDirectory facturacion-vv/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ facturacion-vv ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ facturacion-vv ---
+[INFO] skip non existing resourceDirectory facturacion-vv/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ facturacion-vv ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ facturacion-vv ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+[ERROR] Tests run: 15, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.105 s <<< FAILURE! -- in ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest
+[ERROR] ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp02_descuento_sobre_limite_sin_gerente_no_se_emite -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp02_descuento_sobre_limite_sin_gerente_no_se_emite(ServicioFacturacionDescuentoTest.java:74)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion(ServicioFacturacionDescuentoTest.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp04b_gerente_desactivado_no_puede_autorizar -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected ec.edu.uees.ucom304.facturacion.AutorizacionNoPermitidaException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest.cp04b_gerente_desactivado_no_puede_autorizar(ServicioFacturacionDescuentoTest.java:101)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ServicioFacturacionDescuentoTest.cp02_descuento_sobre_limite_sin_gerente_no_se_emite:74 Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+[ERROR]   ServicioFacturacionDescuentoTest.cp04b_gerente_desactivado_no_puede_autorizar:101 Expected ec.edu.uees.ucom304.facturacion.AutorizacionNoPermitidaException to be thrown, but nothing was thrown.
+[ERROR]   ServicioFacturacionDescuentoTest.cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion:135 Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+[INFO] 
+[ERROR] Tests run: 22, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.387 s
+[INFO] Finished at: 2026-12-04T23:02:25-05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project facturacion-vv: There are test failures.
+[ERROR] 
+[ERROR] See facturacion-vv/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

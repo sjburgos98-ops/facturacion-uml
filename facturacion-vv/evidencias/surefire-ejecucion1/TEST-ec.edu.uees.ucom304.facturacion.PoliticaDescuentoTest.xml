@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.013" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="cp03_frontera_del_limite(String, boolean)[1]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.006"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[2]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.0"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[3]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.001"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[4]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.001"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[5]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.0"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[6]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.0"/>
+  <testcase name="cp03_frontera_del_limite(String, boolean)[7]" classname="ec.edu.uees.ucom304.facturacion.PoliticaDescuentoTest" time="0.0"/>
+</testsuite>

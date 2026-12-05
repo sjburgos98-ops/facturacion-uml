@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.136" tests="16" errors="0" skipped="0" failures="0">
+  <testcase name="cp10_bajar_al_limite_despues_del_bloqueo_permite_emitir" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.039"/>
+  <testcase name="cp01_descuento_en_el_limite_se_emite" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.002"/>
+  <testcase name="cp08_porcentaje_fuera_de_rango(String)[1]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.005"/>
+  <testcase name="cp08_porcentaje_fuera_de_rango(String)[2]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.002"/>
+  <testcase name="cp08_porcentaje_fuera_de_rango(String)[3]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp02_descuento_sobre_limite_sin_gerente_no_se_emite" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp09_calculo_del_monto(String, String, String, String)[1]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp09_calculo_del_monto(String, String, String, String)[2]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.0"/>
+  <testcase name="cp09_calculo_del_monto(String, String, String, String)[3]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp05_gerente_autoriza_y_se_emite" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.002"/>
+  <testcase name="cp06_subir_porcentaje_despues_de_autorizar_exige_nueva_autorizacion" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp04a_vendedor_no_puede_autorizar" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp07_descuento_sin_motivo_se_rechaza(String)[1]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp07_descuento_sin_motivo_se_rechaza(String)[2]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp07_descuento_sin_motivo_se_rechaza(String)[3]" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+  <testcase name="cp04b_gerente_desactivado_no_puede_autorizar" classname="ec.edu.uees.ucom304.facturacion.ServicioFacturacionDescuentoTest" time="0.001"/>
+</testsuite>
